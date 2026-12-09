@@ -4,12 +4,36 @@
 
 ## Сборка и запуск
 
-Нужны Go 1.24 или новее, компилятор C и системные зависимости Fyne. Для Debian и Ubuntu:
+Для обеих платформ нужен Go 1.24 или новее. Скрипты сохраняют исполняемый файл в корне проекта.
+
+### Linux
+
+Установите зависимости. Для Debian и Ubuntu используйте `apt`.
 
 ```bash
 sudo apt install build-essential pkg-config libgl1-mesa-dev xorg-dev
-go build -tags migrated_fynedo -o gitlab-artifact-loader .
+```
+
+Соберите и запустите приложение из корня проекта.
+
+```bash
+./build-linux.sh
 ./gitlab-artifact-loader
+```
+
+### Windows
+
+На Windows x64 установите GCC в терминале MSYS2 UCRT64. [Инструкция MinGW-w64](https://www.mingw-w64.org/getting-started/msys2/)
+
+```bash
+pacman -S --needed mingw-w64-ucrt-x86_64-gcc
+```
+
+Добавьте каталог `ucrt64\bin` из места установки MSYS2 в `PATH`, например `C:\msys64\ucrt64\bin`. Откройте CMD или PowerShell, перейдите в корень проекта и выполните команды сборки и запуска.
+
+```text
+.\build-windows.cmd
+.\gitlab-artifact-loader.exe
 ```
 
 ## Первая загрузка
